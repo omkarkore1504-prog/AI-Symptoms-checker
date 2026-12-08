@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Symptom Checker Prototype</title>
+<meta name="claude:search" content="Working prototype of an AI-style symptom checker and triage prioritizer. A person types symptoms or taps chips, sets duration, severity and age group, and gets possible conditions plus an Emergency, High, Moderate or Low priority with reasons. Includes a knowledge base view, admin add-symptom form and a test runner. Tap a body map to find symptoms, and a dial needle swings to the priority on a triage-tag result. Light and dark.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="hero"><div><h1>Is it urgent?</h1><p>Tell us what you feel. Get a triage tag in seconds.</p></div><svg class="ecg" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30H70l8-20 10 40 9-32 6 12H170l8-20 10 40 9-32 6 12H300"/></svg></div>
+<nav role="tablist"><button role="tab" aria-selected="true" data-t="check">Check symptoms</button><button role="tab" aria-selected="false" data-t="kb">Knowledge base</button><button role="tab" aria-selected="false" data-t="test">Test runner</button></nav>
+
+<section id="check">
+<div class="card">
+<label for="txt">Describe your symptoms</label>
+<textarea id="txt" placeholder="e.g. fever and sore throat since two days, headache"></textarea>
+<div class="mapwrap"><svg viewBox="0 0 120 260" role="group" aria-label="Body map"><circle class="reg" data-r="head" role="button" tabindex="0" aria-label="Head and neck" aria-pressed="false" cx="60" cy="26" r="20"/><rect class="reg" data-r="chest" role="button" tabindex="0" aria-label="Chest" aria-pressed="false" x="34" y="52" width="52" height="56" rx="12"/><rect class="reg" data-r="belly" role="button" tabindex="0" aria-label="Stomach" aria-pressed="false" x="38" y="112" width="44" height="48" rx="12"/><rect class="reg" data-r="body" role="button" tabindex="0" aria-label="Limbs and whole body" aria-pressed="false" x="10" y="54" width="18" height="104" rx="9"/><rect class="reg" data-r="body" role="button" tabindex="0" aria-label="Limbs and whole body" aria-pressed="false" x="92" y="54" width="18" height="104" rx="9"/><rect class="reg" data-r="body" role="button" tabindex="0" aria-label="Limbs and whole body" aria-pressed="false" x="38" y="166" width="19" height="88" rx="9"/><rect class="reg" data-r="body" role="button" tabindex="0" aria-label="Limbs and whole body" aria-pressed="false" x="63" y="166" width="19" height="88" rx="9"/></svg><div><div class="lbl" id="regname" style="margin-bottom:2px">All symptoms</div><p class="hint">Tap a body area to narrow the list. Tap it again to see everything.</p>
+<div class="chips" id="chips"></div></div></div>
+<div class="row">
+<div><div class="lbl">Duration</div><select id="dur"><option value="1">Less than a day</option><option value="2">1 to 3 days</option><option value="5">4 to 7 days</option><option value="10">More than a week</option></select></div>
+<div><div class="lbl">Severity</div><div class="seg" id="sev"><button aria-pressed="false" data-v="1">Mild</button><button aria-pressed="true" data-v="2">Moderate</button><button aria-pressed="false" data-v="3">Severe</button></div></div>
+<div><div class="lbl">Age group</div><div class="seg" id="age"><button aria-pressed="false" data-v="child">Child</button><button aria-pressed="true" data-v="adult">Adult</button><button aria-pressed="false" data-v="elder">65+</button></div></div>
+</div>
+<div style="margin-top:16px"><button class="go" id="run">Check symptoms</button> <button class="ghost" id="clear">Clear</button></div>
+<p class="disc" id="disclaimer">This tool gives preliminary guidance only and is not a medical diagnosis. In an emergency call 112.</p>
+</div>
+<div id="out" aria-live="polite"></div>
+</section>
+
+<section id="kb" class="hide">
+<div class="card"><h3>Add a symptom</h3>
+<div class="row"><div><label for="ns">Symptom name</label><input type="text" id="ns"></div><div><label for="nw">Severity weight (1 to 3)</label><input type="number" id="nw" min="1" max="3" value="1"></div><div style="align-self:end"><button class="go" id="addsym">Add symptom</button></div></div>
+<p class="disc" id="addmsg"></p></div>
+<div class="card"><h3>Red-flag rules</h3><div class="scroll"><table id="rules"></table></div></div>
+<div class="card"><h3>Conditions</h3><div class="scroll"><table id="cons"></table></div></div>
+<div class="card"><h3>Symptoms and weights</h3><div class="scroll"><table id="syms"></table></div></div>
+</section>
+
+<section id="test" class="hide">
+<div class="card"><h3>Test cases from the report (Table 7.1)</h3><p class="sub">Runs each case against the live engine and records the actual result.</p>
+<p><button class="go" id="runtests">Run all tests</button></p><div class="scroll"><table id="tt"></table></div></div>
+</section>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
